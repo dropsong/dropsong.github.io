@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-37fxchfa> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>为长程任务准备的 Prompt · dropsong&#39;s</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><style>.article-body{font-size:16px;line-height:1.85;color:var(--text);max-width:820px;margin:0 auto}.article-body h1,.article-body h2,.article-body h3,.article-body h4,.article-body h5,.article-body h6{margin-top:1.8em;margin-bottom:.6em;font-weight:600;line-height:1.35;color:var(--text)}.article-body h1{font-size:1.75rem}.article-body h2{font-size:1.45rem}.article-body h3{font-size:1.2rem}.article-body h4{font-size:1.05rem}.article-body p{margin-bottom:1.2em}.article-body p,.article-body li{white-space:pre-line}.article-body p,.article-body li,.article-body blockquote,.article-body td,.article-body th{word-break:normal;overflow-wrap:break-word}.article-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.article-body a:hover{color:var(--accent-hover)}.article-body blockquote{margin:1.2em 0;padding:.5em 1em;border-left:4px solid var(--accent);background:#5b9e8c1a;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted)}.article-body blockquote>:last-child{margin-bottom:0}.article-body ul,.article-body ol{margin-bottom:1.2em;padding-left:1.5em}.article-body li>ul,.article-body li>ol{margin-bottom:0;white-space:normal}.article-body li:has(>ul,>ol){white-space:normal}.article-body li{margin-bottom:.25em}.article-body table{width:auto;max-width:100%;border-collapse:collapse;margin:1.5em auto;font-size:.925rem;overflow-x:auto}.article-body table th,.article-body table td{padding:.6em .85em;border:1px solid var(--border);text-align:left}.article-body table th{font-weight:600}.article-body hr{border:none;border-top:1px solid var(--border);margin:2em 0}.article-body img{border-radius:var(--radius);cursor:zoom-in}.article-body .article-figure{margin:1.5em 0;text-align:center}.article-body .article-figure img{display:block;margin:0 auto}.article-body .article-figure-caption{margin-top:.55em;color:var(--muted);font-size:.875rem;line-height:1.5}.article-body iframe{max-width:100%;border-radius:var(--radius)}.article-body .gdrive-pdf-wrapper{margin:1.5em 0;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:#fff}.article-body .gdrive-pdf-header{display:flex;align-items:center;justify-content:space-between;min-height:2.75rem;padding:.5rem .875rem;border-bottom:1px solid var(--border);background:var(--bg)}.article-body .gdrive-pdf-label{color:var(--muted);font-size:.85rem}.article-body .gdrive-pdf-link{color:var(--accent);font-size:.8rem;text-decoration:none}.article-body .gdrive-pdf-link:hover{text-decoration:underline}.article-body .gdrive-pdf-frame{display:block;width:100%;height:min(720px,80vh);border:0;border-radius:0;background:#fff}.article-body :not(pre)>code{background:#fffaf0a6;border:1px solid rgba(180,155,130,.2);border-radius:4px;padding:.1em .4em;font-size:.875em}.article-body pre,.article-body pre.astro-code,.article-body .astro-code{background:transparent!important;background-color:transparent!important;border:1.5px dashed rgba(224,143,88,.45);border-radius:14px}.article-body pre.astro-code code,.article-body .astro-code code{background:transparent!important;background-color:transparent!important}.article-body pre,.article-body table{-webkit-overflow-scrolling:touch}.article-body .katex-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;margin:1.4em 0;padding:.25rem 0 .45rem;text-align:center;scrollbar-width:thin;scrollbar-color:rgba(224,143,88,.35) transparent;word-break:normal;overflow-wrap:normal}.article-body .katex-display>.katex{display:inline-block;width:max-content;max-width:none}.article-body .katex{white-space:nowrap;word-break:normal;overflow-wrap:normal}.article-body .katex-display::-webkit-scrollbar{height:4px}.article-body .katex-display::-webkit-scrollbar-thumb{background:transparent}.article-body .katex-display:hover::-webkit-scrollbar-thumb{background:var(--border)}
+</style>
+<link rel="stylesheet" href="/_astro/about.CS0PymYq.css">
+<style>.site-footer[data-astro-cid-sz7xmlte]{padding:2rem 1.5rem;text-align:center}.footer-inner[data-astro-cid-sz7xmlte]{max-width:var(--max-width-page);margin:0 auto;display:flex;justify-content:center;align-items:center;gap:1rem;font-size:.85rem;color:var(--muted)}.footer-muted[data-astro-cid-sz7xmlte]{color:var(--muted)}
+</style>
+<link rel="stylesheet" href="/_astro/_abbrlink_.nywZxAxt.css">
+<style>.gitalk-container[data-astro-cid-ajg7agi2]{position:relative;z-index:0;isolation:isolate;margin-top:2rem}.gt-container{color:var(--text)!important;font-family:inherit!important}.gt-container a{color:var(--accent)!important}.gt-container a:hover{color:var(--accent-hover, var(--accent))!important}.gt-container .gt-header-textarea{background:transparent!important;border:1.5px dashed rgba(224,143,88,.45)!important;border-radius:14px!important;color:var(--text)!important;box-shadow:none!important;outline:none!important;font-family:inherit!important;line-height:1.7!important}.gt-container .gt-header-textarea:focus{border-color:#e08f58ad!important;box-shadow:0 0 0 3px #e08f5814!important}.gt-container .gt-header-preview{background:transparent!important;border:1.5px dashed rgba(224,143,88,.35)!important;border-radius:14px!important;color:var(--text)!important}.gt-container .gt-comment-content{background:transparent!important;border-radius:12px!important}.gt-container .gt-btn-login,.gt-container .gt-btn-public{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}.gt-container .gt-btn-login:hover,.gt-container .gt-btn-public:hover{background:var(--accent-hover)!important;border-color:var(--accent-hover)!important}.gt-container .gt-btn-preview{background:transparent!important;border:1px solid var(--accent)!important;color:var(--accent)!important}.gt-container .gt-btn-preview:hover{background:#5b9e8c1a!important}
+</style></head> <body data-page="post" data-astro-cid-37fxchfa> <div class="site-page" data-astro-cid-37fxchfa> <!-- Background decoration layer (cream paper style) --> <div class="site-background" aria-hidden="true" data-astro-cid-37fxchfa> <div class="bg-pattern" data-astro-cid-37fxchfa></div> <div class="bg-top-border" data-astro-cid-37fxchfa></div> <div class="bg-bottom-border" data-astro-cid-37fxchfa></div> </div> <!-- Content shell --> <div class="site-shell" data-astro-cid-37fxchfa>  <header class="site-header" data-astro-cid-3ef6ksr2> <div class="header-inner" data-astro-cid-3ef6ksr2> <a href="/" class="site-name" data-astro-cid-3ef6ksr2>dropsong's</a> <!-- Desktop: hover dropdown nav (button → panel drops below) --> <nav class="desktop-hover-nav" aria-label="Primary navigation" data-astro-cid-3ef6ksr2> <div class="desktop-hover-nav-inner" data-astro-cid-3ef6ksr2> <button class="desktop-nav-trigger" type="button" aria-label="Open navigation menu" data-astro-cid-3ef6ksr2> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-3ef6ksr2> <path d="M4 6h16M4 12h16M4 18h16" data-astro-cid-3ef6ksr2></path> </svg> </button> <div class="desktop-nav-dropdown" data-astro-cid-3ef6ksr2> <div class="desktop-nav-dropdown-body" data-astro-cid-3ef6ksr2> <a href="/archive/" class="desktop-nav-link" data-astro-cid-3ef6ksr2>Archive</a><a href="/tags/" class="desktop-nav-link" data-astro-cid-3ef6ksr2>Tags</a><a href="/categories/" class="desktop-nav-link" data-astro-cid-3ef6ksr2>Categories</a><a href="/about/" class="desktop-nav-link" data-astro-cid-3ef6ksr2>About</a><a href="/link/" class="desktop-nav-link" data-astro-cid-3ef6ksr2>Link</a><a href="/comments/" class="desktop-nav-link" data-astro-cid-3ef6ksr2>Comments</a><a href="/search/" class="desktop-nav-link" data-astro-cid-3ef6ksr2>Search</a> </div> </div> </div> </nav> <!-- Mobile: click-toggle nav (keep exactly as before) --> <nav class="header-nav" id="header-nav" data-astro-cid-3ef6ksr2> <a href="/archive/" class="nav-link" data-astro-cid-3ef6ksr2>Archive</a><a href="/tags/" class="nav-link" data-astro-cid-3ef6ksr2>Tags</a><a href="/categories/" class="nav-link" data-astro-cid-3ef6ksr2>Categories</a><a href="/about/" class="nav-link" data-astro-cid-3ef6ksr2>About</a><a href="/link/" class="nav-link" data-astro-cid-3ef6ksr2>Link</a><a href="/comments/" class="nav-link" data-astro-cid-3ef6ksr2>Comments</a><a href="/search/" class="nav-link" data-astro-cid-3ef6ksr2>Search</a> </nav> <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" data-astro-cid-3ef6ksr2> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-3ef6ksr2> <path d="M4 6h16M4 12h16M4 18h16" data-astro-cid-3ef6ksr2></path> </svg> </button> </div> </header>  <script type="module">const e=document.getElementById("menu-toggle"),t=document.getElementById("header-nav");e&&t&&e.addEventListener("click",()=>{t.classList.toggle("open")});</script> <main class="post-page" data-astro-cid-gjtny2mx> <article class="post-article" data-astro-cid-gjtny2mx> <header class="post-header" data-astro-cid-gjtny2mx> <div data-astro-cid-bjlpfrhy> <h1 class="article-title" data-astro-cid-bjlpfrhy>为长程任务准备的 Prompt</h1> <div class="article-meta" data-astro-cid-bjlpfrhy> <time class="article-date" data-astro-cid-bjlpfrhy>2026-12-06</time>  <span class="meta-sep" data-astro-cid-bjlpfrhy>·</span> <span class="article-category" data-astro-cid-bjlpfrhy>杂项</span>   <span class="meta-sep" data-astro-cid-bjlpfrhy>·</span> <span class="article-tags" data-astro-cid-bjlpfrhy> #Prompt </span>   </div> <div class="article-meta article-word-count" data-astro-cid-bjlpfrhy> <span class="article-tags" data-astro-cid-bjlpfrhy>字数：727 字</span> </div> </div> </header> <div class="post-body" id="post-body" data-astro-cid-gjtny2mx> <div data-astro-cid-bjlpfrhy> <div class="article-body" data-astro-cid-bjlpfrhy><blockquote>
+<p>AI Agent 技术发展非常快，请注意文章时效性。</p>
+</blockquote>
+<p>使用 ai agents 时，遇到长程任务，如果 agent 一直轮询进程状态，会非常耗 token.</p>
+<p>举个例子，我在做一些网络仿真的工作。codex 的 vscode 插件版在执行 goal 时，有时会启动一些长耗时的仿真实验（可能会需要数个小时），这个时候 agent 往往会轮询进程状态。但这是无意义的，而且非常烧 token.</p>
+<p>当然，也不一定局限于网络仿真这种任务，对于长程任务，例如编译大型项目、数据处理脚本、PyTorch 模型训练等等，我们都希望有一个类似的机制。核心要义是，<strong>自行判断实验依赖关系，在没有其他有意义的工作可以推进时，主动询问用户是否暂停 Goal</strong>。</p>
+<p>例如，启动一个预计运行 3 小时的实验，但还能继续编写数据分析程序，agent 就应该继续工作。等到分析程序也完成了，实验仍在运行，此时再询问人类用户是否暂停 Goal。</p>
+<h1 id="codex"><a class="heading-anchor" href="#codex">codex</a></h1>
+<p>对于 codex 的 vscode 插件，可以在 <code>AGENTS.md</code> 中写入如下的提示词：</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="txt"><code><span class="line"><span>## Long-Running Task and Idle-Wait Policy</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>This project uses the Codex VS Code extension. Long-running tasks may include simulations, experiments, model training, benchmarks, compilation, data processing, or any other external process that takes substantial time to finish.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>The purpose of this policy is to prevent unnecessary model token consumption during idle waiting, while preserving the agent's autonomy in task planning, scheduling, and dependency management.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>### 1. Long-Running Task Execution</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- When launching a long-running process, prefer an execution mechanism that allows the process to continue independently of the active Codex turn.</span></span>
+<span class="line"><span>- Use a suitable process manager (e.g., `tmux`) when necessary, and verify that the process will survive Goal suspension or turn interruption.</span></span>
+<span class="line"><span>- Persist sufficient execution information, including commands, configurations, logs, output locations, and completion status.</span></span>
+<span class="line"><span>- Do not assume that the `codex` CLI is available in `PATH`.</span></span>
+<span class="line"><span>- Do not require automatic completion notifications, callbacks, or external resume mechanisms.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>### 2. Task Scheduling and Dependencies</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- You may launch individual tasks or multiple independent tasks concurrently.</span></span>
+<span class="line"><span>- You are responsible for identifying dependencies and deciding which tasks can safely proceed.</span></span>
+<span class="line"><span>- Do not suspend the Goal merely because a long-running process has started. Continue useful independent work whenever possible.</span></span>
+<span class="line"><span>- If subsequent tasks depend on unfinished processes, determine whether those dependencies can be handled by ordinary scripts or external schedulers without agent involvement.</span></span>
+<span class="line"><span>- Otherwise, defer dependent tasks until their prerequisites have completed and the Goal is resumed.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>### 3. Avoid Idle Polling</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Do not repeatedly poll an external process when its progress cannot meaningfully influence your next action.**</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Specifically:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- A small number of initial checks to verify successful process startup is acceptable.</span></span>
+<span class="line"><span>- After successful startup, avoid repeated `sleep`, `wait`, `ps`, log inspection, or similar tool calls used solely to determine whether the process has finished.</span></span>
+<span class="line"><span>- Do not repeatedly invoke tools or generate reasoning turns merely to wait for process completion.</span></span>
+<span class="line"><span>- Status checks remain appropriate when their results are needed for an immediate decision, error recovery, or meaningful intervention.</span></span>
+<span class="line"><span>- The duration of the process is not the primary criterion. The key criterion is whether further agent reasoning or action is useful before the process completes.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>### 4. Idle-Wait Detection and Goal Pause Checkpoint</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Continuously assess whether there is meaningful work you can perform.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>When all of the following conditions hold:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. One or more external tasks have been successfully started and can continue independently.</span></span>
+<span class="line"><span>2. All currently actionable work has been completed.</span></span>
+<span class="line"><span>3. Further progress depends on the completion or output of unfinished tasks.</span></span>
+<span class="line"><span>4. Further status polling would not lead to any useful action.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Initiate a Goal Pause Checkpoint instead of continuing to poll.**</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>At this checkpoint:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Briefly summarize the running tasks, their output locations, and any outstanding dependencies.</span></span>
+<span class="line"><span>2. Ask the user whether to pause the active Goal.</span></span>
+<span class="line"><span>3. Prefer the extension's native structured user-input dialog (`request_user_input`) if available. Otherwise, ask a concise question in the conversation.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Suggested question:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**"The remaining work depends on long-running processes that are executing independently. Further polling would not be useful. Would you like to pause the Goal and resume it manually when appropriate?"**</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Options:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- **Pause Goal (Recommended):** Suspend autonomous Goal execution while keeping external processes running.</span></span>
+<span class="line"><span>- **Keep Goal Active:** Continue only if meaningful work becomes available; avoid unnecessary polling.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>If the user chooses to pause:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- Use the native Goal management capability to set the Goal status to `paused`, if available.</span></span>
+<span class="line"><span>- Otherwise, instruct the user to pause the Goal manually using the available VS Code extension controls or `/goal pause`.</span></span>
+<span class="line"><span>- Do not mark the Goal as completed merely because it is waiting.</span></span>
+<span class="line"><span>- Do not claim that the Goal has been paused until the runtime confirms the state change.</span></span>
+<span class="line"><span>- Do not terminate or restart independently running processes as part of Goal suspension.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>If no user response is received, do not interpret silence as consent to pause. Avoid unnecessary tool calls, but do not assume that ending the current turn will stop automatic Goal scheduling.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>### 5. Manual Resumption</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>When the user resumes the Goal:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Inspect the persisted execution state and outputs.</span></span>
+<span class="line"><span>2. Determine which tasks completed successfully, failed, or remain running.</span></span>
+<span class="line"><span>3. Never restart tasks solely because the Codex turn or Goal was interrupted.</span></span>
+<span class="line"><span>4. Continue analysis, launch newly unblocked dependent tasks, and perform any other actionable work.</span></span>
+<span class="line"><span>5. Repeat the Idle-Wait Detection and Goal Pause Checkpoint whenever further progress again becomes blocked on external processes.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>### Guiding Principle</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Use model reasoning for decisions and meaningful work, not for waiting.**</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>The agent determines when work can proceed and when it is blocked. The operating system manages external process execution. The user controls Goal suspension and resumption.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Avoid idle token consumption without compromising task correctness, reproducibility, or the agent's ability to manage complex dependencies.</span></span></code></pre>
+<p>实测好用。</p>
+<h1 id="antigravity"><a class="heading-anchor" href="#antigravity">antigravity</a></h1>
+<p>antigravity 的机制可以用来简化实现，比 codex 好一点。</p>
+<p><code>~/.gemini/config/rules/*.md</code> 是 antigravity 的全局模块化规则目录，放在这个位置就行。</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="txt"><code><span class="line"><span>---</span></span>
+<span class="line"><span>trigger: always_on</span></span>
+<span class="line"><span>description: "Policy for dependency-aware execution, zero-token waiting, and resumption of long-running tasks (simulations, training, builds, data pipelines) in Antigravity, including under /goal."</span></span>
+<span class="line"><span>---</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Long-Running Task and Idle-Wait Policy</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Long-running tasks include network simulations, experiments, model training (e.g., PyTorch), benchmarks, large compilations, data processing pipelines, or any other external process that takes substantial time to finish.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>The purpose of this policy is to eliminate unnecessary token consumption from idle polling while preserving full agent autonomy in dependency analysis, parallel execution, and automatic continuation.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## 1. Launching Long-Running Tasks</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Choose the launch pattern based on expected duration and durability needs, and **always persist execution state** (command, configuration, PID file, log path, output directory, and an exit-code marker file):</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. **Standard session-scoped tasks (minutes to ~1 hour, e.g., builds, tests, medium scripts)**:</span></span>
+<span class="line"><span>   - Run directly via `run_command` with a short `WaitMsBeforeAsync` (e.g., `3000`–`5000` ms) and `IsDaemon: false` so Antigravity moves it into a managed background task and returns control immediately.</span></span>
+<span class="line"><span>2. **Multi-hour or restart-sensitive tasks (e.g., multi-hour simulations, overnight training)**:</span></span>
+<span class="line"><span>   - Launch the worker detached from terminal SIGHUP while keeping a single zero-CPU blocking wait handle inside the backgrounded `run_command` so Antigravity still receives the exact completion event.</span></span>
+<span class="line"><span>   - Standard Linux pattern (works without `tmux`; if `tmux` is installed and preferred, `tmux wait-for` is also fine):</span></span>
+<span class="line"><span>     ```bash</span></span>
+<span class="line"><span>     setsid bash -c '&#x3C;COMMAND>; echo $? > &#x3C;RUN_DIR>/job.exit' &#x3C;/dev/null >&#x3C;RUN_DIR>/job.log 2>&#x26;1 &#x26;</span></span>
+<span class="line"><span>     pid=&#x3C;span class="math-source">$!; echo "$&#x3C;/span>pid" > &#x3C;RUN_DIR>/job.pid</span></span>
+<span class="line"><span>     echo "Started detached PID=$pid"</span></span>
+<span class="line"><span>     tail --pid="$pid" -f /dev/null</span></span>
+<span class="line"><span>     exit "$(cat &#x3C;RUN_DIR>/job.exit)"</span></span>
+<span class="line"><span>     ```</span></span>
+<span class="line"><span>   - Call `run_command` with `WaitMsBeforeAsync: 2000`–`5000` and `IsDaemon: false`. This achieves both **crash/restart survival** (`setsid` + persisted `.pid`/`.log`/`.exit`) and **Antigravity reactive wakeup** when the process exits.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## 2. Dependency Analysis and Concurrent Progress</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Never stop working merely because a long-running task has started.**</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. After verifying that the background task started cleanly (e.g., PID alive and initial log healthy), immediately identify all tasks that **do not** depend on the running task's output.</span></span>
+<span class="line"><span>2. Continue executing all independent work while the long-running task runs in the background—for example, writing downstream data analysis or plotting scripts, preparing test harnesses, validating configs, documenting setups, or launching independent parallel runs.</span></span>
+<span class="line"><span>3. Where downstream steps are purely deterministic and require no intermediate agent judgment, chain them directly in a shell script or Makefile (e.g., `run_sim &#x26;&#x26; run_parser`) so the OS transitions between them without extra model turns.</span></span>
+<span class="line"><span>4. Defer only the tasks that genuinely require the unfinished task's output or agent reasoning over its results.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## 3. Strictly Forbidden Idle Polling</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Do not poll a running process when its intermediate progress cannot meaningfully change your next action.**</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- One brief initial check to confirm startup (no immediate crash/syntax/config error) is fine.</span></span>
+<span class="line"><span>- Once startup is confirmed:</span></span>
+<span class="line"><span>  - **Never** run `sleep`, `wait`, `watch`, or repeated `ps` / `top` / `tail` / log-inspection commands just to check whether a job has finished.</span></span>
+<span class="line"><span>  - **Never** call `manage_task` (`status` / `list`) or `manage_subagents` (`list`) in a polling loop.</span></span>
+<span class="line"><span>  - **Never** spend reasoning turns waiting for completion.</span></span>
+<span class="line"><span>- Status checks are permitted only when needed for an immediate decision, suspected failure diagnosis, or mid-run intervention.</span></span>
+<span class="line"><span>- Process duration is not the criterion; the criterion is whether further agent reasoning or action is useful right now.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## 4. Idle-Wait Detection and Zero-Token Yield / Pause</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Continuously evaluate whether actionable work remains. Enter the **Idle-Wait State** only when **all** of the following hold:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. One or more long-running tasks are running independently and healthy.</span></span>
+<span class="line"><span>2. **All** independent, non-blocked work (e.g., writing analysis scripts) has been completed.</span></span>
+<span class="line"><span>3. Every remaining step strictly depends on outputs from the unfinished tasks.</span></span>
+<span class="line"><span>4. Further polling would provide no actionable value.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>When entering the Idle-Wait State, act according to how completion is tracked (especially important in `/goal` mode, where Antigravity automatically waits for active background tasks/timers, but intercepts naked turn stops when no background task is active and has no `/goal pause` state):</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>### Path A: Tracked by an Active Antigravity Background Task (`run_command` or subagent) — Default</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Post a concise status summary: running task(s), PID/log/output paths, independent work already completed, and what you will execute automatically upon wakeup.</span></span>
+<span class="line"><span>2. **End your turn immediately (call no more tools).**</span></span>
+<span class="line"><span>   - Antigravity (including `/goal` mode) suspends at **zero token cost** while the background task runs, and **automatically wakes you** the instant the process terminates—no human monitoring or manual resume required.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>### Path B: Untracked External / Remote Process (e.g., Slurm `sbatch`, remote job, or pre-existing external PID with no active background `run_command`)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Because no Antigravity background task will auto-trigger wakeup—and ending a turn with no active background task under `/goal` will trigger `/goal`'s stop hook—initiate an **Idle-Wait Checkpoint** using `ask_question` (which cleanly suspends the turn at zero tokens waiting for user input):</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Briefly summarize completed independent work, running external job identifiers/logs, and blocked downstream tasks.</span></span>
+<span class="line"><span>2. Call `ask_question` with options adapted to the situation:</span></span>
+<span class="line"><span>   - **(Recommended) Pause here until manual resume:** Hold at this prompt with zero token usage while external jobs run; reply when ready for the agent to inspect outputs and continue.</span></span>
+<span class="line"><span>   - **Schedule low-frequency automatic check-ins:** Use Antigravity's `schedule` tool (never shell `sleep`) with a coarse interval matched to expected runtime (e.g., 20–60 minutes) and end the turn to wait passively.</span></span>
+<span class="line"><span>   - **Stop `/goal` for now:** Cancel the active `/goal` cleanly while leaving external processes running untouched.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Additional invariants under `/goal`:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- Never declare a `/goal` complete while deliverables are still blocked on running tasks.</span></span>
+<span class="line"><span>- Never kill or restart healthy long-running processes when yielding or pausing.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## 5. Resumption</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>When resumed—whether automatically via Antigravity reactive wakeup, a `schedule` trigger, or a user reply:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Inspect persisted state first (`.exit` status files, PID existence via `kill -0`, logs, and output artifacts).</span></span>
+<span class="line"><span>2. Classify each task as succeeded, failed, or still running (and if a previously untracked PID is still running locally, optionally attach a single `tail --pid=&#x3C;PID> -f /dev/null` background `run_command` to wait reactively).</span></span>
+<span class="line"><span>3. **Never** restart a task merely because a turn, session, or `/goal` was interrupted or paused.</span></span>
+<span class="line"><span>4. Execute newly unblocked downstream work (e.g., run the prepared analysis scripts, inspect errors, launch next-stage experiments).</span></span>
+<span class="line"><span>5. Re-enter Section 4 whenever progress becomes blocked on long-running processes again.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## Guiding Principle</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Use model reasoning for dependency planning, coding, analysis, and decisions—never for waiting.**</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>The agent decides what independent work can proceed and when execution is blocked. The operating system runs the workload. Antigravity's event-driven background wakeup (or an explicit zero-token checkpoint for untracked external jobs) resumes the agent when work becomes actionable again.</span></span></code></pre>
+<p>用 3 小时网络仿真 + 编写数据分析程序举例，antigravity 的完整自动流程是这样的：</p>
+<ol>
+<li><strong>启动实验并转入后台</strong>：Agent 用 <code>run_command</code> 启动 3 小时仿真，几秒后该进程自动转为 Antigravity 托管的后台任务（Background Task），Agent 立刻拿回控制权。</li>
+<li><strong>Agent 自行判断依赖，继续推进独立工作</strong>：Agent 不会停下，而是紧接着去写数据分析程序、画图脚本、做语法/单元测试等所有不依赖仿真输出的工作。</li>
+<li><strong>Agent 判断“已无独立工作可做”，主动挂起休眠（零 token）</strong>：等数据分析程序也写完了，Agent 判断后续步骤全部依赖仿真结果，于是输出简短进度说明，并停止调用工具（即“结束当前回合 / 挂起”）。
+<ul>
+<li>为什么在 <code>/goal</code> 下也不会空转？ Antigravity 的 <code>/goal</code> 官方机制内置了 Waits for helpers：只要检测到当前对话还有运行中的后台任务，<code>/goal</code> 就会安静挂起等待，不会触发防提前停止拦截，期间 0 轮询、0 token 消耗。</li>
+</ul>
+</li>
+<li><strong>实验跑完瞬间系统自动唤醒 Agent</strong>：Antigravity 会在操作系统层面监听该进程退出。3 小时后仿真一结束，系统自动唤醒 Agent 并传入退出状态，Agent 醒来后直接调用刚写好的数据分析程序继续完成 <code>/goal</code>——全程不需要像 Codex 那样不得不弹窗让你手动点暂停、跑完了再手动点恢复。</li>
+</ol></div> </div> </div> <footer class="post-footer" data-astro-cid-gjtny2mx> <div data-astro-cid-bjlpfrhy> <!-- Gitalk comments will be added in Phase 3 --> </div> <section class="reward-widget" data-reward-widget data-astro-cid-bbdapvnt> <div class="reward-panel" id="reward-panel" aria-label="打赏二维码" data-astro-cid-bbdapvnt> <div class="reward-list" data-astro-cid-bbdapvnt> <div class="reward-item" data-astro-cid-bbdapvnt> <img src="/assets/reward/Alipay.png" alt="支付宝收款二维码" width="120" height="120" loading="lazy" data-astro-cid-bbdapvnt> <span data-astro-cid-bbdapvnt>支付宝 Alipay</span> </div><div class="reward-item" data-astro-cid-bbdapvnt> <img src="/assets/reward/WeChat.png" alt="微信收款二维码" width="120" height="120" loading="lazy" data-astro-cid-bbdapvnt> <span data-astro-cid-bbdapvnt>微信 Wechat</span> </div><div class="reward-item" data-astro-cid-bbdapvnt> <img src="/assets/reward/PayPal-or-CreditCard.png" alt="PayPal 或信用卡收款二维码" width="120" height="120" loading="lazy" data-astro-cid-bbdapvnt> <span data-astro-cid-bbdapvnt>PayPal/CreditCard</span> </div> </div> </div> <button class="reward-trigger" type="button" aria-label="打开打赏二维码" aria-controls="reward-panel" aria-expanded="false" data-astro-cid-bbdapvnt>
+打赏 Reward
+</button> </section>  <script type="module">function a(){document.querySelectorAll("[data-reward-widget]").forEach(e=>{if(e.dataset.initialized)return;const r=e.querySelector(".reward-trigger");if(!r)return;e.dataset.initialized="true";const n=t=>{e.classList.toggle("is-open",t),r.setAttribute("aria-expanded",String(t))};r.addEventListener("click",()=>n(!e.classList.contains("is-open"))),document.addEventListener("click",t=>{e.contains(t.target)||n(!1)}),document.addEventListener("keydown",t=>{t.key==="Escape"&&(n(!1),r.blur())})})}window.addEventListener("encrypted-content-revealed",()=>{document.querySelectorAll("[data-reward-after-unlock]").forEach(e=>{e.removeAttribute("hidden")})});document.addEventListener("astro:page-load",a);a();</script> <div id="gitalk-container" class="gitalk-container" data-abbrlink="369b4e7c" data-title="为长程任务准备的 Prompt" data-astro-cid-ajg7agi2></div> <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css">   <script>
+  var GITALK_CFG = {"clientID":"Ov23lijmGQilj9J9CrdP","clientSecret":"bd5066a2aadbe28c20913dd390b8047031f7174a","repo":"dropsong.github.io","owner":"dropsong","admin":["dropsong"],"labels":["Gitalk"],"distractionFreeMode":false};
+</script> <script src="https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js">
+</script> <script>
+  (function() {
+    var c = document.getElementById('gitalk-container');
+    if (!c) return;
+    var id = c.dataset.abbrlink || '';
+    var title = c.dataset.title || '';
+    new IntersectionObserver(function(es) {
+      es.forEach(function(e) {
+        if (e.isIntersecting && !c.dataset.loaded) {
+          c.dataset.loaded = '1';
+          new Gitalk(Object.assign({}, GITALK_CFG, {id: id, title: title})).render('gitalk-container');
+        }
+      });
+    }, {rootMargin: '200px'}).observe(c);
+  })();
+</script> </footer> </article> </main> <div class="toc-root" id="toc-root" data-astro-cid-6t6zfk7k> <button class="toc-fab" id="toc-fab" aria-label="目录" data-astro-cid-6t6zfk7k> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-6t6zfk7k> <path d="M4 6h16M4 12h10M4 18h16" data-astro-cid-6t6zfk7k></path> </svg> </button> <!-- Desktop: hover popup panel --> <div class="toc-popup" id="toc-popup" data-astro-cid-6t6zfk7k> <div class="toc-popup-header" data-astro-cid-6t6zfk7k> <span class="toc-popup-title" data-astro-cid-6t6zfk7k>目录</span> <button class="toc-top-btn" type="button" aria-label="回到顶部" title="回到顶部" data-astro-cid-6t6zfk7k> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-6t6zfk7k> <path d="M12 19V5M5 12l7-7 7 7" data-astro-cid-6t6zfk7k></path> </svg> </button> </div> <div class="toc-popup-body" data-astro-cid-6t6zfk7k> <ul class="toc-popup-list" data-astro-cid-6t6zfk7k> <li class="toc-popup-item" data-mtoc-section="codex" data-astro-cid-6t6zfk7k> <a href="#codex" class="toc-popup-link" data-mtoc="codex" data-astro-cid-6t6zfk7k> codex </a>  </li><li class="toc-popup-item" data-mtoc-section="antigravity" data-astro-cid-6t6zfk7k> <a href="#antigravity" class="toc-popup-link" data-mtoc="antigravity" data-astro-cid-6t6zfk7k> antigravity </a>  </li> </ul> </div> </div> <!-- Mobile: bottom sheet overlay --> <div class="toc-overlay" id="toc-overlay" data-astro-cid-6t6zfk7k></div> <div class="toc-sheet" id="toc-sheet" data-astro-cid-6t6zfk7k> <div class="toc-sheet-header" data-astro-cid-6t6zfk7k> <span class="toc-sheet-title" data-astro-cid-6t6zfk7k>目录</span> <div class="toc-sheet-actions" data-astro-cid-6t6zfk7k> <button class="toc-top-btn" type="button" aria-label="回到顶部" title="回到顶部" data-astro-cid-6t6zfk7k> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-6t6zfk7k> <path d="M12 19V5M5 12l7-7 7 7" data-astro-cid-6t6zfk7k></path> </svg> </button> <button class="toc-sheet-close" id="toc-sheet-close" aria-label="关闭" data-astro-cid-6t6zfk7k> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-6t6zfk7k> <path d="M18 6L6 18M6 6l12 12" data-astro-cid-6t6zfk7k></path> </svg> </button> </div> </div> <div class="toc-sheet-body" data-astro-cid-6t6zfk7k> <ul class="toc-sheet-list" data-astro-cid-6t6zfk7k> <li class="toc-sheet-item" data-msheet-section="codex" data-astro-cid-6t6zfk7k> <a href="#codex" class="toc-sheet-link" data-msheet="codex" data-astro-cid-6t6zfk7k> codex </a>  </li><li class="toc-sheet-item" data-msheet-section="antigravity" data-astro-cid-6t6zfk7k> <a href="#antigravity" class="toc-sheet-link" data-msheet="antigravity" data-astro-cid-6t6zfk7k> antigravity </a>  </li> </ul> </div> </div> </div>  <script type="module">function R(){const o=document.getElementById("toc-root");!o||o.dataset.tocDeferred!=="true"||(delete o.dataset.tocDeferred,o.hidden=!1,A())}function A(){const o=document.getElementById("toc-root");if(!o||o.hidden||o.dataset.tocDeferred==="true"||o.dataset.initialized)return;const h=o.querySelector("#toc-fab"),i=o.querySelector("#toc-popup"),a=o.querySelector("#toc-overlay"),n=o.querySelector("#toc-sheet"),x=o.querySelector("#toc-sheet-close"),z=o.querySelectorAll(".toc-top-btn");if(!h||!i||!a||!n||!x)return;o.dataset.initialized="true";const m=()=>window.matchMedia("(max-width: 768px)").matches;let v=null,f=null,E=!1,k=!1;function B(){m()||(f&&clearTimeout(f),i.classList.add("open"),L(!0))}function I(){f&&clearTimeout(f),f=setTimeout(()=>{!E&&!k&&i.classList.remove("open")},200)}h.addEventListener("mouseenter",()=>{E=!0,B()}),h.addEventListener("mouseleave",()=>{E=!1,I()}),i.addEventListener("mouseenter",()=>{k=!0,B()}),i.addEventListener("mouseleave",()=>{k=!1,I()}),i.querySelectorAll(".toc-popup-link").forEach(t=>{t.addEventListener("click",()=>{setTimeout(()=>i.classList.remove("open"),150)})}),h.addEventListener("click",()=>{m()&&(a.style.display="block",n.style.display="flex",requestAnimationFrame(()=>{a.classList.add("open"),n.classList.add("open"),L(!0)}),document.body.style.overflow="hidden")});function y(){a.classList.remove("open"),n.classList.remove("open"),setTimeout(()=>{a.style.display="none",n.style.display="none"},300),document.body.style.overflow=""}x.addEventListener("click",y),a.addEventListener("click",y),n.querySelectorAll(".toc-sheet-link").forEach(t=>{t.addEventListener("click",()=>setTimeout(y,200))}),z.forEach(t=>{t.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"}),m()&&y()})});function H(t,q,c,s=!1){const l=t.querySelector(q),b=t.querySelector(c);if(!l||!b)return;const d=l.getBoundingClientRect(),e=b.getBoundingClientRect(),r=e.top>=d.top&&e.bottom<=d.bottom;if(!s&&r)return;const u=l.scrollTop+(e.top-d.top)-l.clientHeight/2+e.height/2;l.scrollTo({top:Math.max(0,u),behavior:s?"auto":"smooth"})}function T(t=!1){!m()&&i.classList.contains("open")&&H(i,".toc-popup-body",".toc-popup-link.active",t),m()&&n.classList.contains("open")&&H(n,".toc-sheet-body",".toc-sheet-link.active",t)}function L(t=!1){requestAnimationFrame(()=>T(t)),v&&clearTimeout(v),v=setTimeout(()=>{T(t),v=null},260)}let F="";function w(){const t=i.querySelectorAll(".toc-popup-link"),q=n.querySelectorAll(".toc-sheet-link"),c=[];t.forEach(e=>{const r=e.dataset.mtoc;if(r){const u=document.getElementById(r);u&&c.push({id:r,el:u})}});let s="";const l=window.scrollY+100;if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4&&c.length>0)s=c[c.length-1].id;else for(let e=c.length-1;e>=0;e--)if(c[e].el.offsetTop<=l){s=c[e].id;break}t.forEach(e=>e.classList.toggle("active",e.dataset.mtoc===s)),q.forEach(e=>e.classList.toggle("active",e.dataset.msheet===s));function d(e,r,u,P){const D=(s?e.querySelector(`${r}.active`):null)?.closest(u)?.querySelector(P);e.querySelectorAll(P).forEach(p=>{p===D?(p.classList.add("expanded"),p.style.maxHeight=`${p.scrollHeight}px`):(p.classList.remove("expanded"),p.style.removeProperty("max-height"))})}d(i,".toc-popup-link",".toc-popup-item",".toc-popup-sub"),d(n,".toc-sheet-link",".toc-sheet-item",".toc-sheet-sub"),T(),s!==F&&(L(),F=s)}let S=!1;window.addEventListener("scroll",()=>{S||(requestAnimationFrame(()=>{w(),S=!1}),S=!0)});let g=null;window.addEventListener("resize",()=>{g&&clearTimeout(g),g=setTimeout(()=>{w(),L(!0),g=null},100)}),w()}window.addEventListener("encrypted-content-revealed",R);document.addEventListener("astro:page-load",A);A();</script><footer class="site-footer" data-astro-cid-sz7xmlte> <div class="footer-inner" data-astro-cid-sz7xmlte></div> </footer>  <script type="module" src="/_astro/CodeBlockEnhance.astro_astro_type_script_index_0_lang.Di89G-ws.js"></script> <div id="image-lightbox" class="lightbox-overlay" data-astro-cid-fbflauxb> <div class="lightbox-content" data-astro-cid-fbflauxb> <img id="lightbox-img" src="" alt="" data-astro-cid-fbflauxb> </div> </div>  <script type="module">function c(){const t=document.getElementById("image-lightbox"),n=document.getElementById("lightbox-img");if(!t||!n)return;function s(e){n.src=e,t.classList.add("open"),document.body.style.overflow="hidden"}function i(){t.classList.remove("open"),document.body.style.overflow=""}t.addEventListener("click",e=>{e.target===t&&i()}),document.addEventListener("keydown",e=>{e.key==="Escape"&&t.classList.contains("open")&&i()});function d(){document.querySelectorAll(".article-body img").forEach(e=>{const o=e;o.dataset.lightbox||(o.dataset.lightbox="true",o.style.cursor="zoom-in",o.addEventListener("click",()=>{s(o.src)}))})}document.addEventListener("astro:page-load",d),d()}document.addEventListener("astro:page-load",c);c();</script> <script type="module" src="/_astro/EncryptedBlock.astro_astro_type_script_index_0_lang.DuPogRv7.js"></script> <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script type="module">
+  import renderMathInElement from 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.mjs';
+
+  function renderMath() {
+    const articleBody = document.querySelector('.article-body');
+    if (!articleBody) return;
+
+    renderMathInElement(articleBody, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+      ],
+      throwOnError: false,
+    });
+  }
+
+  document.addEventListener('astro:page-load', renderMath);
+  renderMath();
+</script> </div> </div> </body></html>  
